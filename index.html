@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self' 'sha256-E94H21bOFXxmd8VhbG4L6xEx/e5xPrWEoCIk7t4MwUg='; script-src 'sha256-StJXgBxUPvXkLkDgDdpUO0GVDfnPTpeJseF64kBk0+s='; script-src-attr 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><title>Lido &#8212; Windows projects</title><link rel="stylesheet" href="style.css"><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self' 'sha256-rAqZlcWJOXt2CcTSED3j9EJYL5I15NxbRFIptcNo/K0='; script-src 'sha256-oy7CwwVL2nbZowkycbCOXiRTQhyLV/0I4aHHdZlQLC8='; script-src-attr 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><title>Lido &#8212; Windows projects</title><link rel="stylesheet" href="style.css"><style>
 .tools,dialog header,.controls{display:flex;align-items:center;gap:8px}
 .tools{position:absolute;z-index:2;bottom:5%;right:4%;padding:6px;border-radius:32px;background:#1e1721e6;border:1px solid #fff5;box-shadow:inset 0 2px 6px #fff3}
 button{color:inherit;background:transparent;border:0;cursor:pointer;font:14px monospace;border-radius:30px;padding:12px}
@@ -26,14 +26,74 @@ output{min-width:80px;text-align:center;font:14px monospace}
 .slide img{touch-action:pan-y pinch-zoom}
 label:hover{background:#99869b22}
 @media(max-width:740px){.intro{bottom:110px}.tools{bottom:28px;right:auto;left:4%}.rail{top:33%}dialog img{height:55svh}}
-body.playing .rail{animation:drift 9s ease-in-out infinite alternate!important}</style></head><body>
+body.playing .rail{animation:drift 9s ease-in-out infinite alternate!important}
+#dock-demo,#disk-demo{scroll-margin-top:78px}
+.sample{height:450px;color:white;border-radius:12px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.sample button,.try{font:13px monospace;padding:10px 12px}
+.try{display:inline-block;text-decoration:underline}
+.topline,.apps,.switches,#tray,.bars,.pics{display:flex;align-items:center;gap:6px;justify-content:center}
+.topline{justify-content:space-between}.topline small{font-size:12px}
+.topline button,.switches,.apps button{background:#12101b66;border:1px solid #fff3;border-radius:32px}
+.sample button:hover,.sample button[aria-pressed=true]{background:#ffffff30}
+.desk{position:relative;isolation:isolate;background:#19111c}
+.desk:before{content:'';position:absolute;inset:-25%;background:radial-gradient(ellipse at 60% 45%,#ffcbe1,transparent 37%),repeating-radial-gradient(ellipse at 25% 80%,#33182e,#aa6187 13%,#592e54 17%,#29182c 26%);animation:cloud 12s alternate infinite ease-in-out;opacity:var(--brightness,1);z-index:-1}
+@keyframes cloud{to{transform:rotate(18deg) scale(1.12)}}
+.desktop{display:flex;align-items:center;flex-direction:column-reverse;gap:14px}
+.desktop.upper{flex-direction:column}
+.window,#tray:not(.pills),#tray.pills button{border:1px solid #fff6;background:#1a1220c9;box-shadow:inset 0 2px 4px #fff3,0 10px 28px #1a091e44;backdrop-filter:blur(20px)}
+.window{width:min(270px,100%);height:156px;border-radius:21px;padding:19px}
+.window>div,.row{animation:rise .35s both}
+.window p{margin:8px 0 14px;font-size:14px}
+.window #light{position:static;opacity:1;width:100%;height:22px;accent-color:#ffc1dd}
+.switches{align-self:center;padding:4px}
+#tray{border-radius:40px;padding:4px;transition:width .5s;width:236px}
+#tray.wide{width:100%;border-radius:12px;justify-content:space-evenly}
+#tray button{position:relative;width:49px;height:49px;padding:12px;font:23px/1 Arial;transition:transform .3s}
+#tray button:hover{transform:translateY(-6px) scale(1.1)}
+#tray button[aria-pressed=true]:after{content:'';position:absolute;bottom:3px;left:45%;background:#ffbbdf;width:5px;height:5px;border-radius:50%}
+.pics b{width:31%;height:45px;border-radius:6px;background:linear-gradient(145deg,#ffdabc,#c46da4 52%,#553c69 53%)}
+.pics b:nth-child(2){filter:hue-rotate(110deg)}.pics b:last-child{filter:hue-rotate(260deg)}
+.bars{height:38px;gap:4px}.bars b{height:100%;width:4px;border-radius:4px;background:#ffbdda;animation:beat .48s ease-in-out alternate infinite paused}
+.bars b:nth-child(2n){animation-delay:-.36s}.bars b:nth-child(3n){animation-duration:.73s;animation-delay:-.21s}.bars.on b{animation-play-state:running}
+@keyframes beat{from{transform:scaleY(.14)}to{transform:scaleY(1)}}
+.drive{background:radial-gradient(ellipse at 50% 30%,#424760,#171925 70%)}
+.meter{height:186px;display:grid;place-items:center;text-align:center}
+.meter>*{grid-area:1/1}
+.meter svg{height:186px;transform:rotate(-90deg);fill:none;stroke-width:10}
+.seg{transition:stroke-dasharray .7s,stroke-dashoffset .7s;}
+.meter strong{display:block;font:32px Georgia}.meter small{font-size:11px}
+.row{width:100%;display:flex;align-items:center;gap:10px;border-bottom:1px solid #fff2;border-radius:7px;min-height:40px}
+.row:before{content:'';width:10px;height:10px;border-radius:50%;background:#ffbada}
+.row:nth-child(2):before{background:#b5afff}.row:nth-child(3):before{background:#85dcec}
+.row span{margin-left:auto}
+#back:disabled{opacity:.75;cursor:default}
+body.paused .sample:before{animation:none}
+@media(prefers-reduced-motion:reduce){.sample:before{animation:none}}
+@media(max-width:410px){.sample{padding:10px}.apps button{padding:9px 7px}}
+</style></head><body>
 <nav><a href="#home" aria-label="Lido home"><svg width="74" viewBox="0 0 84 24" fill="currentColor"><circle cx="2" cy="2" r="2"/><circle cx="27" cy="2" r="2"/><circle cx="42" cy="2" r="2"/><circle cx="47" cy="2" r="2"/><circle cx="52" cy="2" r="2"/><circle cx="72" cy="2" r="2"/><circle cx="77" cy="2" r="2"/><circle cx="2" cy="7" r="2"/><circle cx="27" cy="7" r="2"/><circle cx="42" cy="7" r="2"/><circle cx="57" cy="7" r="2"/><circle cx="67" cy="7" r="2"/><circle cx="82" cy="7" r="2"/><circle cx="2" cy="12" r="2"/><circle cx="27" cy="12" r="2"/><circle cx="42" cy="12" r="2"/><circle cx="57" cy="12" r="2"/><circle cx="67" cy="12" r="2"/><circle cx="82" cy="12" r="2"/><circle cx="2" cy="17" r="2"/><circle cx="27" cy="17" r="2"/><circle cx="42" cy="17" r="2"/><circle cx="57" cy="17" r="2"/><circle cx="67" cy="17" r="2"/><circle cx="82" cy="17" r="2"/><circle cx="2" cy="22" r="2"/><circle cx="7" cy="22" r="2"/><circle cx="12" cy="22" r="2"/><circle cx="17" cy="22" r="2"/><circle cx="27" cy="22" r="2"/><circle cx="42" cy="22" r="2"/><circle cx="47" cy="22" r="2"/><circle cx="52" cy="22" r="2"/><circle cx="72" cy="22" r="2"/><circle cx="77" cy="22" r="2"/></svg></a><a href="#projects">Projects</a><a href="#about">About</a><a href="https://github.com/davidcae" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a></nav>
 <main id="home"><header><div class="art" aria-hidden="true"><div class="rail"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5H10V12H3Z M14 5H21V12H14Z M3 16H10V23H3Z M14 16H21V23H14Z"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17V5L20 2V14 M9 17a3.5 3 0 1 1-7 0a3.5 3 0 1 1 7 0 M20 14a3.5 3 0 1 1-7 0a3.5 3 0 1 1 7 0 M9 9L20 6"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 16H5L7 13V9a5 5 0 0 1 10 0V13Z M10 19Q12 23 14 19"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7H22M2 17H22 M6 4H11V10H6Z M14 14H19V20H14Z"/></svg></i></div></div>
 <div class="intro"><small>Lido &nbsp; / &nbsp; Windows software</small><h1>Your desktop,<br>down to the details.</h1><a class="btn" href="#projects">Explore projects &#8595;</a></div><div class="tools" role="group" aria-label="Preview colors and animation"><button data-tone="roseTone" title="Rose" aria-label="Rose" aria-pressed="true"></button><button data-tone="ice" title="Ice" aria-label="Ice" aria-pressed="false"></button><button data-tone="stone" title="Graphite" aria-label="Graphite" aria-pressed="false"></button><button id="motion">Pause motion</button></div></header>
-<section id="projects"><small>Project index (02)</small><h2>Tools for Windows</h2><div class="grid">
-<a href="#prism"><figure><img src="start.png" alt="Prism Start"></figure><h3>Prism <span>&#8600;</span></h3>Customize your taskbar and Start menu.</a>
-<a href="#space"><figure><img src="preview.png" alt="Prism Space asset view"></figure><h3>Prism Space <span>&#8600;</span></h3>See what&#8217;s taking up space on disk.</a></div></section>
-<article id="prism"><div class="copy"><small>Prism &nbsp; / &nbsp; Windows 11</small><h2>A taskbar that fits your desktop.</h2><p>Switch between a floating dock, a full-width bar and the separate glass controls of Rose. Pin your apps, change the tint and place the bar on either edge.</p><a class="btn" target="_blank" rel="noopener noreferrer" href="https://github.com/davidcae/Prism">View on GitHub &#8599;</a><details><summary>Before you run it</summary><p>Prism hides the Windows taskbar and listens for Windows and volume keys. Right-click a blank part of the dock and select Exit Prism to restore the original taskbar.</p></details></div><div class="gallery"><input type="radio" name="prism" id="settings" checked><label for="settings">Settings</label><div class="slide"><a href="settings.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="settings.png" alt="Prism Settings"></a><p>Adjust the layout, spacing and glass tint. <a href="settings.png" target="_blank" rel="noopener noreferrer">Full size &#8599;</a></p></div><input type="radio" name="prism" id="start" ><label for="start">Start</label><div class="slide"><a href="start.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="start.png" alt="Prism Start"></a><p>Search apps, folders and files with the Windows key. <a href="start.png" target="_blank" rel="noopener noreferrer">Full size &#8599;</a></p></div><input type="radio" name="prism" id="files" ><label for="files">Files</label><div class="slide"><a href="files.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="files.png" alt="Prism Files"></a><p>Browse tabs, preview files and check drive space. <a href="files.png" target="_blank" rel="noopener noreferrer">Full size &#8599;</a></p></div></div><img class="rose" src="rose.png" alt="Prism Rose taskbar with separate glass controls"></article><article id="space"><div class="copy"><small>Prism Space &nbsp; / &nbsp; Windows x64 &#183; 0.10.0 pre-release</small><h2>Where did those gigabytes go?</h2><p>Scan a drive or folder, expand the largest directories and inspect full paths. Parent folder totals already include everything inside them.</p><a class="btn" target="_blank" rel="noopener noreferrer" href="https://github.com/davidcae/prism-space">View on GitHub &#8599;</a><details><summary>Before you run it</summary><p>Review the full path before moving an item to the Recycle Bin. Protection checks can miss important files. Synced changes can affect other devices. The pre-release README lists unconfirmed Recycle Bin and Explorer behavior.</p></details></div><div class="gallery"><input type="radio" name="space" id="preview" checked><label for="preview">Assets</label><div class="slide"><a href="preview.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="preview.png" alt="Prism Space Assets"></a><p>Inspect media before deciding whether it belongs to a game or an app. <a href="preview.png" target="_blank" rel="noopener noreferrer">Full size &#8599;</a></p></div><input type="radio" name="space" id="types" ><label for="types">File types</label><div class="slide"><a href="types.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="types.png" alt="Prism Space File types"></a><p>Compare file groups to see which formats occupy the most storage. <a href="types.png" target="_blank" rel="noopener noreferrer">Full size &#8599;</a></p></div></div></article>
+<section id="projects"><small>Project index (02)</small><h2>Tools for Windows</h2><div class="grid"><div id="dock-demo"><div class="sample desk">
+<div class="topline"><small>Prism / Live demo</small><button id="edge">Move up &#8593;</button></div>
+<div class="desktop"><div id="tray" class="pills">
+<button aria-label="Start menu" aria-pressed="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 2h9v9H2zM13 2h9v9h-9zM2 13h9v9H2zM13 13h9v9h-9z"/></svg></button>
+<button aria-label="Files panel" aria-pressed="false"><svg viewBox="0 0 24 24" fill="#ffd46a"><path d="M1 4h9l3 3h10v14H1z"/></svg></button>
+<button aria-label="Music player" aria-pressed="false">&#9835;</button>
+<button aria-label="Quick settings" aria-pressed="false">&#9881;</button></div>
+<div class="window" aria-live="polite">
+<div><strong>Start</strong><p>Choose an app to open.</p><div class="apps"><button data-app="1">Files</button><button data-app="2">Music</button><button data-app="3">Settings</button></div></div>
+<div hidden><strong>Files</strong><p>Home / Pictures</p><div class="pics"><b></b><b></b><b></b></div></div>
+<div hidden><strong>Orbit &#183; Visualizer</strong><p>Silent playback demo</p><div class="apps"><button id="player">Play &#9654;</button><div class="bars"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div></div></div>
+<div hidden><strong>Quick settings</strong><p>Desktop brightness</p><input id="light" type="range" min="35" max="100" value="100" aria-label="Desktop brightness"></div>
+</div></div>
+<div class="switches"><button data-layout="pills" aria-pressed="true">Rose</button><button data-layout="dock" aria-pressed="false">Dock</button><button data-layout="wide" aria-pressed="false">Bar</button></div></div>
+<a href="#prism"><h3>Prism <span>&#8600;</span></h3>Explore features and screenshots</a></div>
+<div id="disk-demo"><div class="sample drive"><div class="topline"><small>Prism Space / Sample</small><button id="scan">Scan &#8635;</button></div>
+<div class="meter"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" stroke="#ffffff18"/><circle class="seg" cx="60" cy="60" r="52" stroke="#ffbada" pathLength="100"/><circle class="seg" cx="60" cy="60" r="52" stroke="#b5afff" pathLength="100"/><circle class="seg" cx="60" cy="60" r="52" stroke="#85dcec" pathLength="100"/></svg><div aria-live="polite"><strong id="total">240 GB</strong><small id="where">Sample drive</small></div></div>
+<div id="folders"></div><button id="back" disabled>Choose a folder above</button></div>
+<a href="#space"><h3>Prism Space <span>&#8600;</span></h3>Explore features and screenshots</a></div></div></section>
+<article id="prism"><div class="copy"><small>Prism &nbsp; / &nbsp; Windows 11</small><h2>A taskbar that fits your desktop.</h2><p>Switch between a floating dock, a full-width bar and the separate glass controls of Rose. Pin your apps, change the tint and place the bar on either edge.</p><a class="btn" target="_blank" rel="noopener noreferrer" href="https://github.com/davidcae/Prism">View on GitHub &#8599;</a><a class="try" href="#dock-demo">Try the dock &#8593;</a><details><summary>Before you run it</summary><p>Prism hides the Windows taskbar and listens for Windows and volume keys. Right-click a blank part of the dock and select Exit Prism to restore the original taskbar.</p></details></div><div class="gallery"><input type="radio" name="prism" id="settings" checked><label for="settings">Settings</label><div class="slide"><a href="settings.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="settings.png" alt="Prism Settings"></a><p>Adjust the layout, spacing and glass tint. <a href="settings.png" target="_blank" rel="noopener noreferrer">Full size &#8599;</a></p></div><input type="radio" name="prism" id="start" ><label for="start">Start</label><div class="slide"><a href="start.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="start.png" alt="Prism Start"></a><p>Search apps, folders and files with the Windows key. <a href="start.png" target="_blank" rel="noopener noreferrer">Full size &#8599;</a></p></div><input type="radio" name="prism" id="files" ><label for="files">Files</label><div class="slide"><a href="files.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="files.png" alt="Prism Files"></a><p>Browse tabs, preview files and check drive space. <a href="files.png" target="_blank" rel="noopener noreferrer">Full size &#8599;</a></p></div></div><img class="rose" src="rose.png" alt="Prism Rose taskbar with separate glass controls"></article><article id="space"><div class="copy"><small>Prism Space &nbsp; / &nbsp; Windows x64 &#183; 0.10.0 pre-release</small><h2>Where did those gigabytes go?</h2><p>Scan a drive or folder, expand the largest directories and inspect full paths. Parent folder totals already include everything inside them.</p><a class="btn" target="_blank" rel="noopener noreferrer" href="https://github.com/davidcae/prism-space">View on GitHub &#8599;</a><a class="try" href="#disk-demo">Try a scan &#8593;</a><details><summary>Before you run it</summary><p>Review the full path before moving an item to the Recycle Bin. Protection checks can miss important files. Synced changes can affect other devices. The pre-release README lists unconfirmed Recycle Bin and Explorer behavior.</p></details></div><div class="gallery"><input type="radio" name="space" id="preview" checked><label for="preview">Assets</label><div class="slide"><a href="preview.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="preview.png" alt="Prism Space Assets"></a><p>Inspect media before deciding whether it belongs to a game or an app. <a href="preview.png" target="_blank" rel="noopener noreferrer">Full size &#8599;</a></p></div><input type="radio" name="space" id="types" ><label for="types">File types</label><div class="slide"><a href="types.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="types.png" alt="Prism Space File types"></a><p>Compare file groups to see which formats occupy the most storage. <a href="types.png" target="_blank" rel="noopener noreferrer">Full size &#8599;</a></p></div></div></article>
 <footer id="about"><small>About</small><h2>Made by Lido.</h2><p>I build Windows tools in Rust, from the dock you use every day to the folders you haven&#8217;t opened in years.</p><a class="btn" target="_blank" rel="noopener noreferrer" href="https://github.com/davidcae?tab=repositories">All repositories &#8599;</a> <a href="#home">Back to top &#8593;</a></footer></main><dialog aria-labelledby="caption"><header><small id="caption"></small><button id="close" autofocus>Close &#10005;</button></header><img alt=""><div class="controls"><button id="prev" aria-label="Previous image">&#8592;</button><output aria-live="polite"></output><button id="next" aria-label="Next image">&#8594;</button></div></dialog><script>'use strict';
 const one=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
 const body=document.body, modal=one('dialog'), image=one('dialog img'), pause=one('#motion');
@@ -84,4 +144,71 @@ one('#prev').onclick=()=>show(-1);
 one('#next').onclick=()=>show(1);
 modal.onkeydown=e=>{if(e.key==='ArrowRight')show(1);if(e.key==='ArrowLeft')show(-1)};
 modal.onclick=e=>{const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()};
+
+const tray=one('#tray'), panels=all('.window>div'), icons=all('#tray button');
+function openPanel(n){
+ panels.forEach((p,i)=>p.hidden=i!==n);
+ icons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
+}
+icons.forEach((b,i)=>b.onclick=()=>openPanel(i));
+all('[data-app]').forEach(b=>b.onclick=()=>{openPanel(+b.dataset.app);icons[+b.dataset.app].focus()});
+one('#edge').onclick=e=>{
+ const up=one('.desktop').classList.toggle('upper');
+ e.currentTarget.textContent=up?'Move down \u2193':'Move up \u2191';
+};
+all('[data-layout]').forEach(b=>b.onclick=()=>{
+ tray.className=b.dataset.layout;
+ all('[data-layout]').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));
+});
+one('#light').oninput=e=>one('.desk').style.setProperty('--brightness',String(e.target.valueAsNumber/100));
+one('#player').onclick=e=>e.target.textContent=one('.bars').classList.toggle('on')?'Pause \u2161':'Play \u25b6';
+const data={
+ 'Sample drive':[['Games',120],['Media',78],['Projects',42]],
+ Games:[['Worlds',62],['Textures',39],['Audio',19]],
+ Media:[['Clips',46],['Photos',24],['Music',8]],
+ Projects:[['Renders',25],['Assets',12],['Source',5]]
+};
+const back=one('#back'), list=one('#folders'), segments=all('.seg'), root='Sample drive';
+let activeFolder=root, timer;
+function renderDrive(folder){
+ activeFolder=folder;
+ const rows=data[folder],sum=rows.reduce((s,r)=>s+r[1],0);
+ one('#where').textContent=folder;
+ one('#total').textContent=sum+' GB';
+ list.replaceChildren();
+ let offset=0;
+ rows.forEach(([name,size],i)=>{
+ const share=100*size/sum;
+ segments[i].setAttribute('stroke-dasharray',(share-1.3)+' 100');
+ segments[i].setAttribute('stroke-dashoffset',String(-offset));
+ offset+=share;
+ const row=document.createElement(folder===root?'button':'div');
+ row.className='row';
+ row.textContent=name;
+ const value=document.createElement('span');
+ value.textContent=size+' GB'+(folder===root?' \u203a':'');
+ row.append(value);
+ if(folder===root)row.onclick=()=>{renderDrive(name);back.focus({preventScroll:true})};
+ list.append(row);
+ });
+ back.disabled=folder===root;
+ back.textContent=back.disabled?'Choose a folder above':'\u2190 Back to sample drive';
+}
+back.onclick=()=>{renderDrive(root);list.firstChild.focus({preventScroll:true})};
+one('#scan').onclick=()=>{
+ clearInterval(timer);
+ const target=activeFolder;
+ let step=0;
+ back.disabled=true;
+ list.replaceChildren();
+ one('#where').textContent='Scanning sample';
+ segments.forEach(s=>s.setAttribute('stroke-dasharray','0 100'));
+ one('#total').textContent='0%';
+ timer=setInterval(()=>{
+ step+=10;
+ one('#total').textContent=step+'%';
+ if(step>=100){clearInterval(timer);renderDrive(target)}
+ },100);
+};
+renderDrive(root);
 </script></body></html>
