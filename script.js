@@ -460,6 +460,8 @@ function motion(stop){
  if(stop&&W){if(mode==='leave'||mode==='load')setMode('hub');settle()}
 }
 for(let i=0;i<DISCS;i++){const b=document.createElement('button');b.onclick=()=>choose(i);one('#slots').append(b)}
+levels.forEach((l,i)=>{const s=document.createElement('i');s.className='stop';s.style.top=i*60+'svh';tower.append(s)});
+document.documentElement.classList.add('ride'); // only now: without the stops the browser would snap past the hub
 levels.forEach((l,i)=>{const b=document.createElement('button');b.textContent='0'+(i+1);b.title=l.name;b.setAttribute('aria-label','Level '+(i+1)+', '+l.name);b.onclick=()=>goLevel(i);one('.floors').append(b)});
 one('#prev').onclick=()=>choose(lv().pick-1,-1);
 one('#next').onclick=()=>choose(lv().pick+1,1);
@@ -482,20 +484,33 @@ document.addEventListener('keydown',e=>{
  const n=level+(e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0);
  if(n!==level&&levels[n]){e.preventDefault();goLevel(n)}
 });
-let downX=null;
-cv.onpointerdown=e=>{downX=e.clientX};
-cv.onpointerup=e=>{
- if(downX===null)return;
- const dx=e.clientX-downX;downX=null;
+/* one swipe, one move: up and down ride a single level however hard the flick, sideways turns the ring */
+let down=null;
+hub.addEventListener('pointerdown',e=>{if(e.isPrimary)down={x:e.clientX,y:e.clientY,moved:false}});
+hub.addEventListener('pointermove',e=>{
+ if(!down||down.moved||e.pointerType!=='touch'||!e.isPrimary)return;
+ const dx=e.clientX-down.x, dy=e.clientY-down.y;
+ if(Math.abs(dy)<Math.abs(dx))return;
+ nudgeTo=Math.max(-.3,Math.min(.3,-dy/200));nudge=time+.2; // the tower gives a little before it lets go
+ if(Math.abs(dy)<45)return;
+ down.moved=true;nudge=0;
+ const n=level+(dy<0?1:-1);
+ if(levels[n])goLevel(n);else if(dy<0)one('.rest').scrollIntoView({behavior:still.matches?'auto':'smooth'});
+});
+hub.addEventListener('pointercancel',()=>{down=null});
+hub.addEventListener('pointerup',e=>{
+ if(!down||!e.isPrimary)return;
+ const {x:startX,moved}=down, dx=e.clientX-startX;down=null;
+ if(moved||e.target!==cv&&e.pointerType!=='touch')return;
+ if(Math.abs(dx)>40)return mode==='hub'?choose(lv().pick-Math.sign(dx),-Math.sign(dx)):undefined;
+ if(e.target!==cv)return;
  if(mode!=='hub')return skip();
- if(Math.abs(dx)>40)return choose(lv().pick-Math.sign(dx),-Math.sign(dx));
  const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/S,y=(e.clientY-r.top)/S;
  const hit=hits.findIndex(h=>h&&((x-h[0])/h[2])**2+((y-h[1])/h[3])**2<1);
  if(hit<0)return;
  const turns=((hit-lv().goal)%SLOTS+SLOTS*1.5)%SLOTS-SLOTS/2;
  if(turns)choose(lv().pick+turns,turns);else one('#go').click();
-};
-cv.onpointercancel=()=>{downX=null};
+});
 one('#motion').onclick=()=>motion(!body.classList.contains('paused'));
 new IntersectionObserver(e=>{visible=e[0].isIntersecting;sound.rest(!visible||body.classList.contains('paused'))}).observe(hub);
 function start(){

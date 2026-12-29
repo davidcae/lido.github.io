@@ -20,8 +20,11 @@ nav .mark::first-letter,h2::first-letter{color:var(--orange)}
 .dots{position:fixed;z-index:1;left:0;top:0;width:56px;height:100%;pointer-events:none;opacity:.8;background:radial-gradient(circle,#8f4a08 11px,#0000 12px) -14px 0/28px 28px repeat-y,radial-gradient(circle,#7a573a 11px,#0000 12px) 18px 0/28px 28px repeat-y;clip-path:inset(0 0 var(--left,100%) 0)}
 
 .tower{position:relative}
-@media (scripting:enabled){.tower{height:calc(max(100svh,560px) + 120svh)}} .tower.tall{height:calc(max(100svh,560px) + 120svh)} /* scrolling this extra height rides through the levels */
-.hub{position:sticky;top:min(0px,calc(100svh - 560px));height:100svh;min-height:560px;overflow:hidden;touch-action:pan-y}
+@media (scripting:enabled){.tower{height:calc(max(100svh,320px) + 120svh)}} .tower.tall{height:calc(max(100svh,320px) + 120svh)} /* scrolling this extra height rides through the levels */
+.stop{position:absolute;left:0;width:1px;height:1px}
+/* touch: script.js moves one level per swipe; this catches a flick coming back up from the project pages */
+@media (pointer:coarse){html.ride{scroll-snap-type:y mandatory}.stop,.rest{scroll-snap-align:start}.stop{scroll-snap-stop:always}}
+.hub{position:sticky;top:min(0px,calc(100svh - 320px));height:100svh;min-height:320px;overflow:hidden;touch-action:pinch-zoom}
 #ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #stage{position:absolute;inset:0;width:100%;height:100%}
 .hub.live #stage{cursor:grab}
@@ -131,7 +134,7 @@ footer p{max-width:560px}
 
 dialog{width:min(1240px,97vw);max-width:97vw;background:#05050f;color:var(--text);border:2px solid var(--ring);padding:12px}
 dialog::backdrop{background:#000d}
-dialog img{display:block;width:100%;height:70svh;object-fit:contain;margin:10px 0;touch-action:pan-y pinch-zoom}
+dialog img{display:block;width:100%;height:70svh;object-fit:contain;margin:10px 0;touch-action:pinch-zoom pinch-zoom}
 body:has(dialog[open]){overflow:hidden}
 
 body.paused *,body.paused *::before{animation:none!important;transition:none!important}
