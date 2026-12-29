@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Windows tools and multiplayer projects made by Lido.">
+<meta name="description" content="Windows tools, a guitar amp studio and multiplayer projects made by Lido.">
 <meta name="theme-color" content="#000000">
 <title>Lido — projects</title>
 <link rel="preload" href="lido-deck.ttf" as="font" type="font/ttf" crossorigin>
@@ -22,7 +22,7 @@
 <header class="hub">
   <canvas id="stage" aria-hidden="true"></canvas>
   <canvas id="ink" aria-hidden="true"></canvas>
-  <h1>Windows tools and multiplayer by Lido.</h1>
+  <h1>Windows tools, guitar amps and multiplayer by Lido.</h1>
   <div class="pick" hidden>
     <div class="deck" role="group" aria-label="Choose a disc">
       <div class="bar" id="slots"></div>
@@ -112,11 +112,28 @@
   <ul class="tags"><li>Windows</li><li>Up to 4 players</li><li>Self-updating</li></ul>
   <dl class="list"><div><dt>Join any time</dt><dd>Friends can enter a day that has already started</dd></div><div><dt>Your own look</dt><dd>Hair, eyes, uniform and accessories, visible to everyone</dd></div><div><dt>Shared world</dt><dd>Uniforms, bags and footprints match on every screen</dd></div><div><dt>Launcher</dt><dd>Options, news and a repair button</dd></div></dl>
 </article>
+
+<article id="volt" data-name="Volt" data-kind="Guitar amp studio">
+  <p class="plate">Version 0.13.0</p>
+  <h2>Volt</h2>
+  <div class="copy">
+    <p class="lead">Your guitar rig, without the rig.</p>
+    <p>A standalone guitar amp and effects studio. Pick one of 110 presets or build your own sound from 40 amp heads and 31 pedals. Run up to three rigs side by side, then blend two virtual microphones on the cabinet.</p>
+    <p class="links"><a class="btn" target="_blank" rel="noopener noreferrer" href="https://github.com/davidcae/Volt/releases/latest">Download for Windows ↗</a><a class="btn alt" target="_blank" rel="noopener noreferrer" href="https://github.com/davidcae/Volt">Source ↗</a></p>
+    <details><summary>Before you run it</summary><p>Start with your volume low. Test pluck checks the sound before you connect a guitar. ASIO needs a compatible x64 driver that is already installed.</p></details>
+  </div>
+  <ul class="tags"><li>Windows x64</li><li>Rust</li><li>No installer</li></ul>
+  <dl class="list"><div><dt>Realism</dt><dd>Adjust tube response, power sag and speaker movement</dd></div><div><dt>Studio</dt><dd>Record a dry take and compare rigs on the same performance</dd></div><div><dt>Cabinet</dt><dd>Drag a microphone across the speaker or load your own impulse response</dd></div><div><dt>Expression</dt><dd>Control wah and pitch with your webcam, if you want to</dd></div></dl>
+  <div class="shots">
+    <a href="volt-rig.webp"><img loading="lazy" src="volt-rig.webp" width="1280" height="820" alt="Volt amplifier view with three parallel rigs"><span>Amplifier</span></a>
+    <a href="volt-pedals.webp"><img loading="lazy" src="volt-pedals.webp" width="1280" height="820" alt="Volt pedalboard with a gate, compressor and overdrive"><span>Pedalboard</span></a>
+  </div>
+</article>
 </div>
 
 <footer id="about">
   <h2>Made by Lido</h2>
-  <p>I build Windows tools in Rust, from the dock you use every day to the folders you haven’t opened in years. Lately I’ve been adding multiplayer too.</p>
+  <p>I build Windows tools in Rust, from the dock you use every day to the folders you haven’t opened in years. Lately I’ve been adding multiplayer and guitar amps too.</p>
   <p class="links"><a class="btn" target="_blank" rel="noopener noreferrer" href="https://github.com/davidcae?tab=repositories">All repositories ↗</a><a class="btn alt" href="#home">Back to the hub ↑</a></p>
 </footer>
 </div>

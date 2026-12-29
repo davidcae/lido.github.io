@@ -20,7 +20,7 @@ nav .mark::first-letter,h2::first-letter{color:var(--orange)}
 .dots{position:fixed;z-index:1;left:0;top:0;width:56px;height:100%;pointer-events:none;opacity:.8;background:radial-gradient(circle,#8f4a08 11px,#0000 12px) -14px 0/28px 28px repeat-y,radial-gradient(circle,#7a573a 11px,#0000 12px) 18px 0/28px 28px repeat-y;clip-path:inset(0 0 var(--left,100%) 0)}
 
 .tower{position:relative}
-@media (scripting:enabled){.tower{height:calc(max(100svh,320px) + 120svh)}} .tower.tall{height:calc(max(100svh,320px) + 120svh)} /* scrolling this extra height rides through the levels */
+@media (scripting:enabled){.tower{height:calc(max(100svh,320px) + 180svh)}} .tower.tall{height:calc(max(100svh,320px) + 180svh)} /* 60svh for each level after the first */
 .stop{position:absolute;left:0;width:1px;height:1px}
 /* touch: script.js moves one level per swipe; this catches a flick coming back up from the project pages */
 @media (pointer:coarse){html.ride{scroll-snap-type:y mandatory}.stop,.rest{scroll-snap-align:start}.stop{scroll-snap-stop:always}}
@@ -78,7 +78,8 @@ summary{cursor:pointer;color:var(--steel);padding:8px 0}
 .shots a{grid-column:span 2;color:var(--steel);text-decoration:none;display:flex;flex-direction:column;gap:8px}
 .shots a.strip{grid-column:1/-1}
 #prism .shots a:nth-child(-n+3){grid-column:span 2}
-#prism .shots a:nth-child(4),#prism .shots a:nth-child(5){grid-column:span 3}
+#prism .shots a:nth-child(4),#prism .shots a:nth-child(5),#volt .shots a{grid-column:span 3}
+#volt .shots img{height:auto}
 .shots img{display:block;width:100%;height:230px;object-fit:contain;background:#0b0c1c;border:2px solid #2b2e66}
 .shots .strip img{height:auto;max-height:120px;padding:12px}
 .shots a:hover img{border-color:var(--yellow)}
@@ -147,6 +148,8 @@ nav a[href="#projects"],nav a[href="#about"]{display:none}
 .choices{left:auto;right:24px;top:auto;bottom:56px;display:flex;flex-direction:row-reverse}
 #subtitle{font-size:18px;bottom:132px;width:calc(100% - 84px);left:auto;right:16px;transform:none}
 .dots{display:none}
+h1{max-width:240px}
+.floors{top:41%}
 h1{left:18px;top:64px;bottom:auto}
 article{display:block;padding:70px 18px 80px}
 footer{padding:70px 18px}
